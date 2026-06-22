@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión Documental - Educación Continua UCR</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Pantalla de Login -->
+    <div id="loginScreen" class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <img src="res/logo.jpg" alt="UCR Logo" class="login-logo">
+                <h2>Proyecto de Educación Continua
+
+                </h2>
+                <p>Recinto de Paraíso</p>
+                <div class="divider"></div>
+                <h3>Acceso al Sistema</h3>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Usuario</label>
+                    <input type="text" id="username" placeholder="Ingrese su usuario" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" placeholder="Ingrese su contraseña" required>
+                </div>
+                <div id="loginError" class="error-message" style="display:none;">Credenciales incorrectas</div>
+                <button type="submit" class="btn btn-primary btn-block">Iniciar Sesión</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Panel Principal -->
+    <div id="mainPanel" style="display:none;">
+        <!-- Header -->
+        <header>
+            <div class="header-container">
+                <div class="logo-container">
+                    <img src="res/logo.jpg" alt="UCR Logo" class="logo">
+                    <div>
+                        <h1>Gestión de Documentos</h1>
+                        <p>Proyecto Educación Continua - PECO </p>
+                    </div>
+                </div>
+                <div class="user-info">
+                    <button id="logoutBtn" class="btn btn-secondary">Salir</button>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="container">
+                <!-- Tabs -->
+                <div class="tabs-container">
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="upload">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="17 8 12 3 7 8"/>
+                                <line x1="12" y1="3" x2="12" y2="15"/>
+                            </svg>
+                            Carga de Documentos
+                        </button>
+                        <button class="tab-btn" data-tab="manage">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                <polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                            Gestión de Documentos
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tab: Carga de Documentos -->
+                <div id="tabUpload" class="tab-content active">
+                    <section class="upload-section">
+                        <h2>Carga de Documentos</h2>
+                        <div class="upload-area" id="uploadArea" style="cursor:default;">
+                            <div class="upload-content">
+                                <div class="upload-icon">
+                                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#005EB8" stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                        <polyline points="17 8 12 3 7 8"/>
+                                        <line x1="12" y1="3" x2="12" y2="15"/>
+                                    </svg>
+                                </div>
+                                <p>Para subir documentos, utilice el formulario oficial del PEC.</p>
+                                <p class="upload-hint">Se abrirá en una nueva pestaña.</p>
+                                <p class="upload-formats">Formatos soportados: PDF, XLSX, XLS, DOCX, TXT, CSV</p>
+                                <a href="https://karlasles.app.n8n.cloud/form/f39246a8-34b2-434a-8463-73a71a950aa7" target="_blank" class="btn btn-primary" style="margin-top:12px; display:inline-block; text-decoration:none;">Abrir Formulario de Subida</a>
+                            </div>
+                        </div>
+                        <div id="uploadStatus" class="status-message"></div>
+                    </section>
+                </div>
+
+                <!-- Tab: Gestión de Documentos -->
+                <div id="tabManage" class="tab-content">
+                    <section class="manage-section">
+                        <div class="section-header">
+                            <h2>Gestión de Documentos</h2>
+                            <div class="manage-controls">
+                                <div class="search-box">
+                                    <input type="text" id="searchInput" placeholder="Buscar documentos..." class="search-input">
+                                    <button id="searchBtn" class="btn btn-primary btn-sm">Buscar</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Filtros -->
+                        <div class="filters-container">
+                            <select id="typeFilter" class="filter-select">
+                                <option value="all">Todos los tipos</option>
+                                <option value="pdf">PDF</option>
+                                <option value="xlsx">Excel</option>
+                                <option value="docx">Word</option>
+                                <option value="txt">Texto</option>
+                                <option value="csv">CSV</option>
+                            </select>
+                            <select id="sortFilter" class="filter-select">
+                                <option value="date-desc">Más reciente</option>
+                                <option value="date-asc">Más antiguo</option>
+                                <option value="name-asc">A - Z</option>
+                                <option value="name-desc">Z - A</option>
+                            </select>
+                            <select id="perPageFilter" class="filter-select">
+                                <option value="5">5 por página</option>
+                                <option value="10" selected>10 por página</option>
+                                <option value="20">20 por página</option>
+                                <option value="50">50 por página</option>
+                            </select>
+                        </div>
+
+                        <!-- Lista de Documentos -->
+                        <div id="documentsList" class="documents-list">
+                            <div class="empty-state">
+                                <p>No hay documentos cargados</p>
+                                <p class="empty-hint">Suba documentos para educar al chatbot</p>
+                            </div>
+                        </div>
+
+                        <!-- Paginación -->
+                        <div id="paginationContainer" class="pagination-container" style="display:none;">
+                            <div class="pagination-info">
+                                <span id="paginationInfo">Mostrando 0-0 de 0 documentos</span>
+                            </div>
+                            <div class="pagination-controls">
+                                <button id="prevPage" class="btn btn-secondary btn-sm" disabled>Anterior</button>
+                                <span id="pageNumbers" class="page-numbers"></span>
+                                <button id="nextPage" class="btn btn-secondary btn-sm" disabled>Siguiente</button>
+                            </div>
+                        </div>
+
+                        <!-- Acciones masivas -->
+                        <div class="bulk-actions" id="bulkActions" style="display:none;">
+                            <span id="selectedCount">0 documentos seleccionados</span>
+                            <button id="bulkDeleteBtn" class="btn btn-danger">Eliminar seleccionados</button>
+                            <button id="bulkSelectAll" class="btn btn-secondary btn-sm">Seleccionar todos</button>
+                            <button id="bulkDeselectAll" class="btn btn-secondary btn-sm">Deseleccionar todos</button>
+                        </div>
+
+
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
